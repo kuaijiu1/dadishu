@@ -84,7 +84,7 @@
 ## 五、目录结构
 
 ```
-whack-a-mole/
+dadishu/
 ├── README.md
 ├── screenshots/                界面截图
 ├── miniprogram/                微信小程序项目（用开发者工具导入这一层）
