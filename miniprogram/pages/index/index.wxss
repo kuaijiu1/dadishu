@@ -1,0 +1,379 @@
+/* ============================================================
+   首页
+   素材留白坐标（相对 9:16 舞台，来自像素测量）：
+     标题牌面   y 12.0% ~ 19.5%
+     难度卡片   y 59.6% ~ 80.0%，三张卡中心 x = 18.95 / 50.0 / 80.6
+     卡片牌面   y 72.3% ~ 78.7%
+     开始按钮   y 84.5% ~ 90.5%，中心 x = 50%
+     齿轮       x 78% ~ 92%，y 85% ~ 95%
+   ============================================================ */
+
+.page-root {
+  background: transparent;
+}
+
+/* ---------- 标题 ---------- */
+.title-wrap {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 12%;
+  width: 100%;
+  height: 7.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-text {
+  font-size: 7.6vw;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #5B3517;
+  text-shadow:
+    0 .5vw 0 rgba(255, 248, 228, .85),
+    0 -.22vw 0 rgba(90, 50, 16, .35),
+    0 1vw 1.6vw rgba(70, 40, 14, .28);
+}
+
+/* ---------- 难度卡片 ---------- */
+.diff-card {
+  position: absolute;
+  z-index: 10;
+  top: 59.6%;
+  width: 28.6%;
+  height: 36.3vw;
+  border-radius: 4.2vw;
+  transition: transform .16s ease-out;
+}
+
+.diff-card.c1 { left: 4.65%; }
+.diff-card.c2 { left: 35.7%; }
+.diff-card.c3 { left: 66.3%; }
+
+/* 选中：金色内描边 + 外发光 + 上浮，贴合卡片圆角，不盖住卡片美术 */
+.diff-card.selected {
+  transform: translateY(-1.6vw) scale(1.015);
+  box-shadow:
+    0 2vw 3.4vw rgba(40, 24, 8, .35),
+    0 0 0 .55vw rgba(255, 238, 168, .95),
+    0 0 3.4vw rgba(255, 198, 48, .8);
+}
+
+
+.card-press {
+  filter: brightness(1.06);
+}
+
+.card-label {
+  position: absolute;
+  left: 0;
+  top: 62.3%;
+  width: 100%;
+  height: 31.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.4vw;
+  font-weight: 900;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  color: #4E2E12;
+  text-shadow:
+    0 .34vw 0 rgba(255, 252, 240, .8),
+    0 -.16vw 0 rgba(90, 52, 18, .2);
+}
+
+/* ---------- 开始按钮 ---------- */
+.start-btn {
+  position: absolute;
+  z-index: 12;
+  left: 26%;
+  top: 84%;
+  width: 48%;
+  height: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s ease-out;
+}
+
+.start-text {
+  font-size: 5.4vw;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: #3F6D14;
+  text-shadow:
+    0 .45vw 0 rgba(255, 255, 255, .9),
+    0 -.2vw 0 rgba(62, 104, 20, .22),
+    0 .8vw 1.4vw rgba(40, 70, 10, .18);
+}
+
+/* 音效开关：热区覆盖右下角齿轮，关闭时在齿轮上压一层静音标记 */
+.sound-hit {
+  position: absolute;
+  z-index: 14;
+  left: 76%;
+  top: 84%;
+  width: 18%;
+  height: 13%;
+}
+
+.mute-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(24, 40, 12, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: muteIn .16s ease-out both;
+}
+
+@keyframes muteIn {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.mute-slash {
+  width: 62%;
+  height: 1.1vw;
+  border-radius: 1vw;
+  background: #F0523A;
+  box-shadow: 0 .4vw 0 rgba(255, 246, 226, .55);
+  transform: rotate(-40deg);
+}
+
+/* ---------- 难度说明浮层 ---------- */
+.diff-tip,
+.sound-panel {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(24, 40, 12, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diff-tip .panel-wood,
+.sound-panel .panel-wood {
+  width: 74%;
+  animation: tipIn .22s ease-out both;
+}
+
+@keyframes tipIn {
+  from { opacity: 0; transform: scale(.9) translateY(2vw); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1vw 2vw;
+  border-bottom: .2vw dashed rgba(160, 116, 64, .35);
+}
+
+.tip-k {
+  font-size: 3.2vw;
+  color: #8A5F32;
+  letter-spacing: .1em;
+}
+
+.tip-v {
+  font-size: 3.6vw;
+  font-weight: 900;
+  color: #4E2E12;
+}
+
+.tip-note {
+  margin-top: 2.4vw;
+  font-size: 2.9vw;
+  line-height: 1.6;
+  color: #7A5327;
+}
+
+/* ---------- 声音设置面板 ---------- */
+.sound-row {
+  display: flex;
+  align-items: center;
+  padding: 2.2vw 1vw;
+  border-bottom: .2vw dashed rgba(160, 116, 64, .35);
+}
+
+.sound-row:last-child {
+  border-bottom: none;
+}
+
+.sound-k {
+  flex: none;
+  width: 27%;
+  text-align: left;
+  font-size: 3.1vw;
+  color: #8A5F32;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+/* 开关：胶囊底 + 可滑动圆钮，开为草绿、关为木色 */
+.sound-switch {
+  position: relative;
+  margin-left: auto;
+  width: 16vw;
+  height: 8vw;
+  border-radius: 4vw;
+  background: linear-gradient(180deg, #C9B08A 0%, #B2976C 100%);
+  box-shadow: inset 0 .4vw .8vw rgba(90, 60, 30, .35), 0 .3vw 0 rgba(255, 248, 232, .45);
+  transition: background .18s ease-out;
+}
+
+.sound-switch.on {
+  background: linear-gradient(180deg, #A6DC55 0%, #6FAE28 100%);
+}
+
+.switch-knob {
+  position: absolute;
+  left: .8vw;
+  top: .8vw;
+  width: 6.4vw;
+  height: 6.4vw;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFFDF4 0%, #EFE0C4 100%);
+  box-shadow: 0 .4vw .8vw rgba(40, 24, 8, .35);
+  transition: left .18s ease-out;
+}
+
+.sound-switch.on .switch-knob {
+  left: 8.8vw;
+}
+
+.sound-v {
+  flex: none;
+  width: 15%;
+  text-align: right;
+  font-size: 3vw;
+  font-weight: 900;
+  color: #4E2E12;
+}
+
+/* 音量：一行显示数值，一行是「渐弱按钮 + 滑杆 + 渐强按钮」 */
+.sound-row.vol-block {
+  display: block;
+  padding-bottom: 1.6vw;
+}
+
+.vol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vol-row {
+  display: flex;
+  align-items: center;
+  margin-top: 1.4vw;
+}
+
+/* 两端的步进按钮：不依赖任何坐标测量，点一下加减 5% */
+.vol-step {
+  flex: none;
+  width: 10vw;
+  height: 10vw;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6vw;
+  font-weight: 900;
+  line-height: 1;
+  color: #6B4322;
+  background: linear-gradient(180deg, #FFF8E8 0%, #EFDCBA 100%);
+  box-shadow: 0 .5vw 0 #C09A6A, 0 0 0 .4vw #8B5A2B;
+}
+
+.vol-step-press {
+  transform: translateY(.5vw);
+  box-shadow: 0 .1vw 0 #C09A6A, 0 0 0 .4vw #8B5A2B;
+}
+
+/* 滑杆：自绘轨道 + 可拖动圆钮（原生 slider 在木牌面板里不渲染） */
+.vol-track {
+  position: relative;
+  flex: 1;
+  height: 9vw;
+  /* 左右留出半个圆钮的宽度，音量到 0% / 100% 时圆钮不会压到旁边的按钮 */
+  margin: 0 3.4vw;
+}
+
+.vol-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -.9vw;
+  height: 1.8vw;
+  border-radius: 1vw;
+  background: #D8BC90;
+  box-shadow: inset 0 .3vw .5vw rgba(120, 80, 40, .28);
+}
+
+.vol-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -.9vw;
+  height: 1.8vw;
+  border-radius: 1vw;
+  background: linear-gradient(90deg, #74B22C 0%, #A6DC55 100%);
+  box-shadow: 0 .15vw .3vw rgba(60, 100, 20, .3);
+}
+
+.vol-knob {
+  position: absolute;
+  top: 50%;
+  width: 5.4vw;
+  height: 5.4vw;
+  margin-top: -2.7vw;
+  margin-left: -2.7vw;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFFDF4 0%, #E9D9B8 100%);
+  box-shadow:
+    0 0 0 .5vw rgba(255, 248, 232, .9),
+    0 .5vw 1vw rgba(40, 24, 8, .35);
+}
+
+/* 按钮组：固定高度容器 + 绝对定位子元素，见下方 .sound-actions 注释 */
+.sound-actions {
+  position: relative;
+  height: 26.6vw;
+  margin-top: 4.6vw;
+}
+
+.tip-actions {
+  position: relative;
+  height: 11.6vw;
+  margin-top: 4.2vw;
+}
+
+.sound-actions .btn-solid,
+.tip-actions .btn-solid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: auto;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.sound-actions .btn-solid:nth-child(1) { top: 0; }
+.sound-actions .btn-solid:nth-child(2) { top: 15vw; }

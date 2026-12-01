@@ -1,0 +1,208 @@
+/* ============================================================
+   结算页
+   素材留白坐标（相对 9:16 舞台，像素测量）：
+     标题牌面     y 11.0% ~ 19.8%
+     得分标题条   y 40.9% ~ 45.0%
+     分数条       y 46.4% ~ 51.4%
+     红绸白牌     y 54.4% ~ 56.9%
+     成绩卡白条   标题 y 62.4% ~ 64.3% / 数值 y 65.1% ~ 67.1%
+                  左卡 x 25.3% ~ 42.7% / 右卡 x 66.7% ~ 84.1%
+     主按钮牌面   y 74.8% ~ 79.9%，x 32.9% ~ 67.1%
+     次按钮牌面   y 84.8% ~ 89.5%，x 30.0% ~ 69.4%
+   ============================================================ */
+
+.page-root {
+  background: transparent;
+}
+
+/* ---------- 标题 ---------- */
+.title-wrap {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 11%;
+  width: 100%;
+  height: 8.8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-text {
+  font-size: 7.2vw;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #5B3517;
+  text-shadow:
+    0 .5vw 0 rgba(255, 246, 222, .85),
+    0 -.22vw 0 rgba(90, 50, 16, .3),
+    0 1vw 1.6vw rgba(70, 40, 14, .25);
+}
+
+/* ---------- 分数 ---------- */
+.score-label-wrap,
+.score-value-wrap,
+.ribbon-wrap {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-label-wrap {
+  top: 40.9%;
+  height: 4.1%;
+}
+
+.score-label {
+  font-size: 3.4vw;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #8A5F32;
+  text-shadow: 0 .3vw 0 rgba(255, 250, 236, .8);
+}
+
+.score-value-wrap {
+  top: 46.35%;
+  height: 5.05%;
+}
+
+.score-value {
+  font-size: 9.6vw;
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1;
+  color: #D84315;
+  text-shadow:
+    0 .5vw 0 rgba(255, 224, 176, .95),
+    0 1.2vw 1.8vw rgba(120, 50, 10, .28);
+}
+
+/* ---------- 红绸带文字 ---------- */
+.ribbon-wrap {
+  top: 54.4%;
+  height: 2.6%;
+}
+
+.ribbon-text {
+  font-size: 2.9vw;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  color: #A64B2A;
+}
+
+.ribbon-text.hot {
+  color: #D8341C;
+  text-shadow: 0 .25vw 0 rgba(255, 236, 214, .9);
+  animation: recordPop 1.1s ease-in-out infinite;
+}
+
+@keyframes recordPop {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* ---------- 成绩卡 ---------- */
+.stat-cell {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 .3vw 0 rgba(255, 252, 238, .75);
+}
+
+.best-label,
+.best-value { left: 25.3%; width: 17.4%; }
+.combo-label,
+.combo-value { left: 66.7%; width: 17.4%; }
+
+.best-label,
+.combo-label {
+  top: 62.4%;
+  height: 1.9%;
+  font-size: 2.7vw;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #7A5327;
+}
+
+.best-value,
+.combo-value {
+  top: 65.05%;
+  height: 2.1%;
+  font-size: 3.1vw;
+  font-weight: 900;
+  color: #4E2E12;
+}
+
+/* ---------- 附加信息木签 ---------- */
+.extra-wrap {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 70.1%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.extra-wrap .tag-wood {
+  font-size: 2.6vw;
+  padding: .7vw 2.6vw .5vw;
+}
+
+/* ---------- 按钮 ---------- */
+.primary-btn {
+  position: absolute;
+  z-index: 12;
+  left: 26%;
+  top: 74.2%;
+  width: 48%;
+  height: 6.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s ease-out;
+}
+
+.primary-text {
+  font-size: 5.4vw;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: #3F6D14;
+  text-shadow:
+    0 .45vw 0 rgba(255, 255, 255, .9),
+    0 -.2vw 0 rgba(62, 104, 20, .22),
+    0 .8vw 1.4vw rgba(40, 70, 10, .16);
+}
+
+.secondary-btn {
+  position: absolute;
+  z-index: 12;
+  left: 26%;
+  top: 84.2%;
+  width: 48%;
+  height: 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s ease-out;
+}
+
+.secondary-text {
+  font-size: 4vw;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #6B4322;
+  text-shadow: 0 .35vw 0 rgba(255, 255, 255, .8);
+}

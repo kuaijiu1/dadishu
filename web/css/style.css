@@ -1,0 +1,270 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; background: #1b2416; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+
+.phone-frame { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.stage { position: relative; aspect-ratio: 9 / 16; width: min(100%, calc(100vh * 9 / 16)); max-height: 100vh; overflow: hidden; background: #7dbb4e; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+
+.screen { position: absolute; inset: 0; display: none; }
+.screen.active { display: block; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+
+/* ---------- 首页 ---------- */
+.title-text { position: absolute; z-index: 10; left: 0; top: 11.5%; width: 100%; text-align: center; font-size: 7.2cqw; font-weight: bold; color: #7a4318; text-shadow: 0 2px 0 rgba(255,255,255,.35); }
+.stage { container-type: inline-size; }
+
+.difficulty-row { position: absolute; z-index: 10; left: 5.8%; top: 60%; width: 86.4%; display: flex; justify-content: space-between; }
+.diff-card { position: relative; width: 29.7%; height: 35.6cqw; border: none; background: transparent; border-radius: 2.5cqw; cursor: pointer; padding: 0; }
+.diff-card.selected { border: 0.9cqw solid #fff59a; box-shadow: 0 0 0 0.6cqw rgba(255,193,7,.85), 0 1cqw 2cqw rgba(0,0,0,.25); }
+.card-label { position: absolute; left: 0; bottom: 19.5%; width: 100%; text-align: center; font-size: 3.7cqw; font-weight: bold; color: #6d4a1f; }
+
+.start-btn { position: absolute; z-index: 12; left: 22%; top: 83.5%; width: 56%; height: 7%; border: none; background: transparent; cursor: pointer; color: #3e6b12; font-size: 5cqw; font-weight: bold; text-shadow: 0 2px 3px rgba(255,255,255,.5); }
+.sound-btn { position: absolute; z-index: 12; left: 82%; top: 84%; width: 9%; height: 6%; border-radius: 50%; background: rgba(90,90,90,.55); color: #fff; font-size: 4.6cqw; font-weight: bold; border: none; cursor: pointer; }
+
+/* ---------- 游戏页 HUD ---------- */
+.hud-main { position: absolute; z-index: 10; left: 5%; top: 6.3%; width: 90%; height: 7.2%; display: flex; align-items: center; justify-content: space-between; padding: 0 2%; }
+.hud-item { display: flex; align-items: center; width: 31%; height: 100%; }
+.hud-icon { font-size: 5.4cqw; color: #e6a817; width: 8cqw; text-align: center; }
+.hud-icon.heart { color: #e53935; }
+.hud-icon.flame { color: #ff7043; }
+.hud-value { font-size: 4.6cqw; font-weight: bold; color: #6d4a1f; flex: 1; }
+#hud-time.danger { color: #e53935; }
+
+.hud-sub { position: absolute; z-index: 10; left: 20%; top: 14.2%; width: 60%; height: 4.4%; display: flex; align-items: center; justify-content: space-between; padding: 0 3%; }
+.hud-sub-item { display: flex; align-items: center; width: 48%; }
+.hud-sub .hud-icon { font-size: 4cqw; width: 7cqw; }
+.level-text { font-size: 3.4cqw; color: #4e7d1e; font-weight: bold; white-space: nowrap; }
+.level-bar { flex: 1; height: 2.4cqw; background: rgba(255,255,255,.55); border-radius: 2cqw; margin-left: 1.5cqw; overflow: hidden; }
+.level-fill { height: 100%; width: 0; background: linear-gradient(90deg,#9ccc65,#7cb342); border-radius: 2cqw; transition: width .2s; }
+
+/* ---------- 洞口与地鼠 ---------- */
+.holes { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.hole { position: absolute; width: 20%; height: 13%; transform: translate(-50%,-50%); pointer-events: auto; cursor: pointer; }
+/* 锤子光标：悬停在可敲击的洞口上时替换默认指针，移开即恢复 */
+.hole {
+  cursor: pointer;
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMzIgMTMgMTApIj4KICAgIDxyZWN0IHg9IjEwLjQiIHk9IjEwIiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjIyIiByeD0iMi42IiBmaWxsPSIjQzk4QTRFIiBzdHJva2U9IiM2QzNBMTgiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8cmVjdCB4PSIxMC40IiB5PSIyMiIgd2lkdGg9IjUuMiIgaGVpZ2h0PSIxMCIgcng9IjIuNiIgZmlsbD0iI0E5NkIzMyIgc3Ryb2tlPSIjNkMzQTE4IiBzdHJva2Utd2lkdGg9IjIuMiIvPgogICAgPHJlY3QgeD0iMyIgeT0iMy42IiB3aWR0aD0iMjAiIGhlaWdodD0iMTMiIHJ4PSI0LjIiIGZpbGw9IiNFN0JDODUiIHN0cm9rZT0iIzZDM0ExOCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4KICAgIDxyZWN0IHg9IjUiIHk9IjUuOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMuMiIgcng9IjEuNiIgZmlsbD0iI0Y4REZCOCIgb3BhY2l0eT0iMC44NSIvPgogICAgPHJlY3QgeD0iNS40IiB5PSIxMi40IiB3aWR0aD0iMTUuMiIgaGVpZ2h0PSIyLjYiIHJ4PSIxLjMiIGZpbGw9IiNDMDgwNDAiIG9wYWNpdHk9IjAuMzUiLz4KICA8L2c+Cjwvc3ZnPgo=") 13 10, pointer;
+}
+
+/* 敲击反馈：槌头落在地鼠头顶，300ms 后自动移除，pointer-events 关闭不影响点击 */
+.hammer-fx {
+  position: absolute;
+  z-index: 30;
+  width: 15cqw; height: 16cqw;
+  margin-left: -7.5cqw;
+  margin-top: -24cqw;
+  pointer-events: none;
+}
+.fx-mallet {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  transform-origin: 50% 8%;
+  animation: fxSwing .3s cubic-bezier(.32,.9,.35,1) both;
+}
+@keyframes fxSwing {
+  0%   { transform: rotate(-58deg) scale(.9); opacity: .92; }
+  10%  { opacity: 1; }
+  46%  { transform: rotate(11deg) scale(1.04); }
+  60%  { transform: rotate(4deg) scale(1); }
+  80%  { transform: rotate(8deg) scale(1); opacity: 1; }
+  100% { transform: rotate(8deg) scale(1); opacity: 0; }
+}
+.fx-handle {
+  position: absolute; left: 40%; top: 2%;
+  width: 20%; height: 56%;
+  border-radius: 1.2cqw;
+  background: linear-gradient(90deg, #98602C 0%, #D9A05E 44%, #AC6E36 100%);
+  box-shadow: 0 0 0 .34cqw #6C3A18;
+}
+.fx-head {
+  position: absolute; left: -1%; top: 56%;
+  width: 102%; height: 44%;
+  border-radius: 20% / 42%;
+  background: linear-gradient(180deg, #EBC188 0%, #D19A4E 34%, #B0763A 74%, #8A5628 100%);
+  box-shadow: 0 0 0 .42cqw #6C3A18, inset 0 -1cqw 1.6cqw rgba(120,70,30,.32), inset 0 .7cqw 1.2cqw rgba(255,238,210,.5);
+}
+.fx-burst {
+  position: absolute; left: 50%; bottom: 0;
+  width: 12cqw; height: 12cqw;
+  margin-left: -6cqw; margin-bottom: -6cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,253,236,1) 0%, rgba(255,224,120,.8) 34%, rgba(255,190,40,0) 70%);
+  animation: fxBurst .26s ease-out .12s both;
+}
+@keyframes fxBurst {
+  0%   { transform: scale(.25); opacity: 0; }
+  28%  { opacity: .95; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* 裁剪层：底边齐洞口前沿，地鼠从裁切线下方向上钻出 */
+.mole-clip { position: absolute; left: 50%; bottom: 32%; width: 31cqw; height: 21.5cqw; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+
+.mole, .mole-exit { position: absolute; left: 50%; bottom: 0; width: 18.6cqw; height: 17.3cqw; transform: translateX(-50%); pointer-events: none; }
+
+/* 冒出：带轻微回弹 */
+.mole { animation: molePop .22s cubic-bezier(.34,1.32,.64,1) both; }
+@keyframes molePop {
+  0%   { transform: translateX(-50%) translateY(104%) scale(.9); }
+  66%  { transform: translateX(-50%) translateY(-3.5%) scale(1.03); }
+  100% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* 待机：轻微呼吸起伏 */
+.mole-figure { position: absolute; inset: 0; transform-origin: 50% 100%; animation: moleIdle 2.6s ease-in-out infinite; }
+@keyframes moleIdle {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50%      { transform: translateY(-2.6%) scale(.985, 1.02); }
+}
+
+/* 耳朵：外棕内粉，压在头部之后 */
+.mole-ear { position: absolute; top: 3%; width: 31%; height: 31%; border-radius: 50%; background: radial-gradient(circle at 42% 34%, #bd8756 0%, #a26c39 62%, #8a5628 100%); box-shadow: 0 0 0 .42cqw #6b4322; }
+.mole-ear::after { content: ''; position: absolute; left: 21%; top: 21%; width: 58%; height: 58%; border-radius: 50%; background: radial-gradient(circle at 44% 38%, #f7bfba 0%, #e2948f 62%, #cd7c7a 100%); }
+.mole-ear.left { left: -11%; } .mole-ear.right { right: -11%; }
+
+/* 头部：宽圆脸颊 + 深色头顶 + 描边 */
+.mole-body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 48% 48% 46% 46% / 44% 44% 56% 56%; background-image: linear-gradient(to bottom, rgba(92,56,26,.5) 0%, rgba(92,56,26,0) 36%), radial-gradient(ellipse at 42% 28%, #c58f5b 0%, #ad7645 40%, #946231 74%, #7f5027 100%); box-shadow: 0 0 0 .5cqw #6b4322, inset 0 1.2cqw 2.4cqw rgba(255,224,182,.3); }
+
+/* 头顶呆毛：三簇短毛 */
+.mole-tuft { position: absolute; left: 44.5%; top: -.5%; width: 11%; height: 8.5%; background: #8a5a2f; border-radius: 50% 50% 24% 24% / 74% 74% 0 0; }
+.mole-tuft::before, .mole-tuft::after { content: ''; position: absolute; bottom: 0; width: 66%; height: 74%; background: inherit; border-radius: inherit; }
+.mole-tuft::before { left: -56%; transform: rotate(-30deg); transform-origin: bottom right; }
+.mole-tuft::after { right: -56%; transform: rotate(30deg); transform-origin: bottom left; }
+
+/* 眉毛 */
+.mole-brow { position: absolute; top: 21.5%; width: 16%; height: 4.4%; border-radius: 50% 50% 42% 42% / 76% 76% 24% 24%; background: #6b4322; }
+.mole-brow.left { left: 18%; transform: rotate(3deg); }
+.mole-brow.right { right: 18%; transform: rotate(-3deg); }
+
+/* 奶油色口鼻区，边缘柔和过渡 */
+.mole-muzzle { position: absolute; left: 13%; top: 42%; width: 74%; height: 52%; border-radius: 50%; background: radial-gradient(ellipse at 50% 54%, #fffaef 0%, #f8e8d0 42%, rgba(248,232,208,.55) 62%, rgba(248,232,208,0) 76%); }
+
+/* 腮红 */
+.mole-blush { position: absolute; top: 53%; width: 14%; height: 10%; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(240,140,132,.72) 0%, rgba(240,140,132,.34) 55%, rgba(240,140,132,0) 76%); }
+.mole-blush.left { left: 3%; } .mole-blush.right { right: 3%; }
+
+/* 大眼睛：深棕瞳仁 + 双层高光 + 眨眼 */
+.mole-eye { position: absolute; top: 30.5%; width: 22%; height: 24%; border-radius: 50%; background: radial-gradient(circle at 50% 70%, #8a5326 0%, #5c3617 42%, #2c1809 78%); box-shadow: inset 0 0 0 .4cqw rgba(58,33,14,.85), 0 .4cqw .8cqw rgba(0,0,0,.18); animation: moleBlink 3.8s ease-in-out infinite; }
+.mole-eye.left { left: 17.5%; } .mole-eye.right { right: 17.5%; }
+.mole-eye::before { content: ''; position: absolute; top: 8%; left: 10%; width: 40%; height: 40%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff 0%, rgba(255,255,255,.86) 100%); }
+.mole-eye::after { content: ''; position: absolute; bottom: 14%; right: 20%; width: 16%; height: 16%; border-radius: 50%; background: rgba(255,255,255,.75); }
+@keyframes moleBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(.08); }
+}
+
+/* 鼻子：粉色圆角三角 + 描边 + 高光 */
+.mole-nose { position: absolute; left: 50%; top: 47%; width: 16.5%; height: 13%; transform: translateX(-50%); border-radius: 46% 46% 50% 50% / 38% 38% 62% 62%; background: linear-gradient(160deg, #f7b3b6 0%, #ea8f95 55%, #d9737e 100%); box-shadow: 0 0 0 .35cqw #b25f6b, inset 0 -.5cqw .8cqw rgba(150,60,70,.35); }
+.mole-nose::after { content: ''; position: absolute; top: 14%; left: 22%; width: 26%; height: 24%; border-radius: 50%; background: rgba(255,255,255,.78); }
+
+/* 张嘴大笑：门牙 + 舌头 */
+.mole-mouth { position: absolute; left: 50%; top: 60.5%; width: 28%; height: 19%; transform: translateX(-50%); background: #7d2735; border-radius: 16% 16% 50% 50% / 26% 26% 74% 74%; box-shadow: inset 0 .3cqw .6cqw rgba(0,0,0,.35); overflow: hidden; }
+.mole-teeth { position: absolute; top: 0; left: 29%; width: 42%; height: 30%; background: #fffdf6; border-radius: 0 0 30% 30%; }
+.mole-teeth::after { content: ''; position: absolute; left: 47%; top: 0; width: 8%; height: 100%; background: #e6dccb; }
+.mole-tongue { position: absolute; left: 24%; bottom: 0; width: 52%; height: 42%; border-radius: 50% 50% 40% 40%; background: #e07a86; }
+
+/* 胡须 */
+.mole-whisker { position: absolute; top: 52%; width: 12%; height: .4cqw; border-radius: .4cqw; background: rgba(255,250,240,.72); }
+.mole-whisker::after { content: ''; position: absolute; left: 0; top: 1.9cqw; width: 100%; height: 100%; border-radius: inherit; background: inherit; }
+.mole-whisker.left { left: -2%; transform: rotate(-8deg); transform-origin: right center; }
+.mole-whisker.right { right: -2%; transform: rotate(8deg); transform-origin: left center; }
+.mole-whisker.left::after { transform: rotate(-11deg); }
+.mole-whisker.right::after { transform: rotate(11deg); }
+
+/* 底部压暗，与洞口阴影融合 */
+.mole-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; border-radius: 0 0 46% 46%; background: linear-gradient(to bottom, rgba(56,34,16,0) 0%, rgba(48,28,13,.5) 58%, rgba(38,22,10,.86) 100%); }
+
+/* ---- 金色地鼠 ---- */
+.mole-gold .mole-body { background-image: linear-gradient(to bottom, rgba(150,96,4,.6) 0%, rgba(150,96,4,0) 34%), radial-gradient(ellipse at 42% 28%, #ffe07a 0%, #f5bd22 38%, #dc9a06 72%, #b37604 100%); box-shadow: 0 0 0 .5cqw #a9740a, 0 0 2.6cqw rgba(255,196,20,.8), inset 0 1.2cqw 2.4cqw rgba(255,250,210,.55); }
+.mole-gold .mole-ear { background: radial-gradient(circle at 42% 34%, #ffdd72 0%, #efb01f 62%, #d19007 100%); box-shadow: 0 0 0 .42cqw #a9740a, 0 0 1.4cqw rgba(255,196,20,.55); }
+.mole-gold .mole-ear::after { background: radial-gradient(circle at 44% 38%, #f9d9b4 0%, #eeae7f 62%, #dc9160 100%); }
+.mole-gold .mole-brow { background: #96650f; }
+.mole-gold .mole-tuft, .mole-gold .mole-tuft::before, .mole-gold .mole-tuft::after { background: #c68c06; }
+.mole-star { position: absolute; top: -20%; right: -16%; font-size: 7cqw; line-height: 1; color: #fff59d; text-shadow: 0 0 1.2cqw #ffb300, 0 0 2.6cqw rgba(255,214,0,.85); animation: twinkle .6s infinite alternate; }
+@keyframes twinkle { from { opacity: .5; transform: scale(.85) rotate(-8deg); } to { opacity: 1; transform: scale(1.15) rotate(8deg); } }
+
+/* ---- 炸弹捣蛋鬼 ---- */
+.mole-bomb .mole-body { background-image: linear-gradient(to bottom, rgba(20,20,20,.6) 0%, rgba(20,20,20,0) 36%), radial-gradient(ellipse at 42% 28%, #8a8a8a 0%, #5e5e5e 40%, #3c3c3c 74%, #262626 100%); box-shadow: 0 0 0 .5cqw #1f1f1f, inset 0 1.2cqw 2.4cqw rgba(200,200,200,.22); }
+.mole-bomb .mole-ear { background: radial-gradient(circle at 42% 34%, #7a7a7a 0%, #4a4a4a 62%, #333 100%); box-shadow: 0 0 0 .42cqw #1f1f1f; }
+.mole-bomb .mole-ear::after { background: radial-gradient(circle at 44% 38%, #b9b9b9 0%, #7d7d7d 62%, #5c5c5c 100%); }
+.mole-bomb .mole-brow { background: #1a1a1a; }
+.mole-bomb .mole-brow.left { transform: rotate(17deg); }
+.mole-bomb .mole-brow.right { transform: rotate(-17deg); }
+.mole-bomb .mole-tuft, .mole-bomb .mole-tuft::before, .mole-bomb .mole-tuft::after { background: #3a3a3a; }
+.mole-bomb .mole-eye { background: radial-gradient(circle at 50% 70%, #ffb0a6 0%, #f4511e 42%, #b71c1c 80%); box-shadow: inset 0 0 0 .4cqw rgba(60,0,0,.7), 0 .4cqw .8cqw rgba(0,0,0,.3); }
+.mole-bomb .mole-muzzle { background: radial-gradient(ellipse at 50% 54%, #f3f0ea 0%, #ded8ce 42%, rgba(222,216,206,.55) 62%, rgba(222,216,206,0) 76%); }
+.mole-bomb .mole-blush { background: radial-gradient(ellipse at 50% 50%, rgba(220,110,110,.55) 0%, rgba(220,110,110,.25) 55%, rgba(220,110,110,0) 76%); }
+.mole-bomb .mole-mouth { background: #3b0d13; }
+.mole-bomb .mole-tongue { background: #b85a63; }
+.mole-fuse { position: absolute; top: -9%; left: 47%; width: 1.7cqw; height: 3.6cqw; background: linear-gradient(to right, #6d4c41, #3e2723); transform: rotate(16deg); border-radius: 1cqw; }
+.fuse-spark { position: absolute; top: -2cqw; left: -1.2cqw; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #ffca28 38%, #ff5722 68%, transparent 72%); animation: twinkle .35s infinite alternate; }
+
+/* ---- 消失状态：命中 / 缩回 / 炸弹 ---- */
+.mole-exit .mole-figure { animation: none; }
+.mole-exit { animation: moleRetreat .26s ease-in forwards; }
+@keyframes moleRetreat {
+  0%   { transform: translateX(-50%) translateY(0); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(46%) scale(.94); opacity: 0; }
+}
+.mole-exit.exit-hit { animation: moleHit .3s ease-in forwards; }
+@keyframes moleHit {
+  0%   { transform: translateX(-50%) translateY(0) scale(1, 1); }
+  30%  { transform: translateX(-50%) translateY(7%) scale(1.22, .72); }
+  100% { transform: translateX(-50%) translateY(30%) scale(.86, .5); opacity: 0; }
+}
+.mole-exit.exit-bomb { animation: moleBomb .34s ease-out forwards; }
+@keyframes moleBomb {
+  0%   { transform: translateX(-50%) translateY(0); }
+  16%  { transform: translateX(-50%) translateY(-3%) rotate(-7deg) scale(1.06); }
+  38%  { transform: translateX(-50%) translateY(-3%) rotate(7deg) scale(1.06); }
+  66%  { transform: translateX(-50%) translateY(9%) scale(1.16, .76); }
+  100% { transform: translateX(-50%) translateY(28%) scale(.8, .46); opacity: 0; }
+}
+.float-score { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 20; font-size: 5.5cqw; font-weight: bold; color: #fff176; text-shadow: 0 .5cqw 1cqw rgba(0,0,0,.35); animation: floatup .7s ease-out forwards; pointer-events: none; }
+.float-score.neg { color: #ff5252; }
+@keyframes floatup { 0% { opacity:0; transform:translateX(-50%) translateY(0) scale(.7);} 30% { opacity:1; transform:translateX(-50%) translateY(-2cqw) scale(1.1);} 100% { opacity:0; transform:translateX(-50%) translateY(-14cqw) scale(1);} }
+
+/* ---------- 底部道具栏 ---------- */
+.toolbar { position: absolute; z-index: 12; left: 6%; top: 81.5%; width: 88%; height: 13.5%; display: flex; align-items: center; justify-content: space-around; }
+.tool-btn { width: 20cqw; height: 12cqw; border: none; background: transparent; font-size: 8cqw; cursor: pointer; color: #7a4318; font-weight: bold; }
+.tool-btn.paused-mark { font-size: 6.5cqw; background: #f6ecd4; border-radius: 2cqw; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.back-btn { position: absolute; z-index: 25; left: 2.5%; top: 2.5%; width: 18cqw; height: 8cqw; text-align: left; color: #fff; font-size: 4.6cqw; font-weight: bold; border: none; background: transparent; cursor: pointer; text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.4); }
+
+.overlay { position: absolute; z-index: 40; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.overlay[hidden] { display: none; }
+.overlay-card { width: 62%; background: #fff8e7; border: 1cqw solid #d9a441; border-radius: 4cqw; padding: 8cqw 5cqw; text-align: center; }
+.overlay-title { font-size: 6.5cqw; font-weight: bold; color: #7a4318; }
+.overlay-sub { font-size: 3.8cqw; color: #6d4a1f; margin-top: 2cqw; }
+.countdown-overlay { background: rgba(0,0,0,.25); }
+.countdown-num { font-size: 30cqw; font-weight: bold; color: #fff; text-shadow: 0 1cqw 3cqw rgba(0,0,0,.5); animation: countpop .6s ease-out; }
+@keyframes countpop { from { transform: scale(1.6); opacity:.2;} to { transform: scale(1); opacity:1;} }
+
+/* ---------- 结算页 ---------- */
+#screen-result .title-text { top: 14%; }
+.score-panel { position: absolute; z-index: 10; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.score-label { position: absolute; top: 41.5%; left: 0; width: 100%; text-align: center; font-size: 3.4cqw; color: #8a5a28; }
+.score-number { position: absolute; top: 44%; left: 0; width: 100%; text-align: center; font-size: 12.5cqw; font-weight: bold; color: #d84315; line-height: 1.05; text-shadow: 0 .6cqw 0 #ffcc80, 0 1.2cqw 1.5cqw rgba(0,0,0,.2); }
+.new-record { position: absolute; top: 54.5%; left: 50%; transform: translateX(-50%); background: #e53935; color: #fff; font-size: 3cqw; font-weight: bold; padding: .8cqw 4cqw; border-radius: 3cqw; white-space: nowrap; animation: bounce 1s infinite alternate; }
+@keyframes bounce { from { transform: translateX(-50%) scale(1);} to { transform: translateX(-50%) scale(1.08);} }
+.stat-row { position: absolute; z-index: 10; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.stat-card { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stat-info { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stat-label { position: absolute; top: 63.5%; font-size: 2.7cqw; color: #5d4326; }
+.stat-value { position: absolute; top: 66.4%; font-size: 4cqw; font-weight: bold; color: #37474f; }
+.stat-best .stat-label, .stat-best .stat-value { left: 25%; width: 21%; text-align: center; }
+.stat-combo .stat-label, .stat-combo .stat-value { left: 68%; width: 21%; text-align: center; }
+.extra-info { position: absolute; z-index: 13; left: 0; top: 69.6%; width: 100%; text-align: center; font-size: 2.9cqw; color: #fff; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.primary-btn { position: absolute; z-index: 12; left: 23%; top: 73.5%; width: 54%; height: 8%; border: none; background: transparent; color: #fff; font-size: 5cqw; font-weight: bold; cursor: pointer; text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.2); }
+.secondary-btn { position: absolute; z-index: 12; left: 30%; top: 84.5%; width: 40%; height: 6%; border: none; background: transparent; color: #6d4a1f; font-size: 3.8cqw; font-weight: bold; cursor: pointer; }
+
+/* ---------- 声音设置 ---------- */
+.sound-card { width: 68%; }
+.sound-row { display: flex; align-items: center; justify-content: space-between; padding: 2.6cqw 0; border-bottom: .3cqw dashed rgba(160,116,64,.4); }
+.sound-k { font-size: 3.4cqw; color: #6d4a1f; letter-spacing: .06em; }
+.sound-switch { position: relative; width: 13cqw; height: 6.8cqw; padding: 0; border: none; border-radius: 3.4cqw; background: #c9b08a; cursor: pointer; transition: background .18s; }
+.sound-switch.on { background: #74b22c; }
+.switch-knob { position: absolute; left: .7cqw; top: .7cqw; width: 5.4cqw; height: 5.4cqw; border-radius: 50%; background: #fffdf4; box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.25); transition: left .18s; }
+.sound-switch.on .switch-knob { left: 6.9cqw; }
+.sound-range { width: 48%; accent-color: #74b22c; cursor: pointer; }
+.sound-actions { display: flex; gap: 3cqw; margin-top: 5cqw; }
+.sound-actions button { flex: 1; padding: 2.6cqw 0; border-radius: 3cqw; border: .5cqw solid #d9a441; background: #fdf3dd; color: #7a4318; font-size: 3.8cqw; font-weight: bold; cursor: pointer; }
+.sound-actions button.primary { background: #ffd54f; }

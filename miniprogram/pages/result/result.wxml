@@ -1,0 +1,41 @@
+<view class="page-root">
+  <image class="bg-image" src="/assets/result-bg.jpg" mode="aspectFill"></image>
+  <view class="safe-top"></view>
+
+  <!-- 标题：落在顶部木牌牌面内（y 11.0% ~ 19.8%） -->
+  <view class="title-wrap">
+    <text class="title-text">游戏结束</text>
+  </view>
+
+  <!-- 本局得分：小留白条放标题，大留白条放分数 -->
+  <view class="score-label-wrap">
+    <text class="score-label">本局得分</text>
+  </view>
+  <view class="score-value-wrap">
+    <text class="score-value">{{score}}</text>
+  </view>
+
+  <!-- 红绸带内白牌：新纪录 / 鼓励语 -->
+  <view class="ribbon-wrap">
+    <text class="ribbon-text {{isNewRecord?'hot':''}}">{{isNewRecord?'新纪录':'再来一次'}}</text>
+  </view>
+
+  <!-- 两张成绩卡：上白条放标题，下白条放数值 -->
+  <view class="stat-cell best-label"><text>最高分</text></view>
+  <view class="stat-cell best-value"><text>{{best}}</text></view>
+  <view class="stat-cell combo-label"><text>最高连击</text></view>
+  <view class="stat-cell combo-value"><text>{{maxCombo}}</text></view>
+
+  <!-- 附加信息：木签 -->
+  <view class="extra-wrap">
+    <view class="tag-wood">{{difficultyName}} · 第 {{level}} 关 · 命中 {{hits}}</view>
+  </view>
+
+  <!-- 操作按钮：文字压在图片按钮的奶白牌面上 -->
+  <button class="btn-reset primary-btn" bindtap="onReplay" hover-class="btn-pressed">
+    <text class="primary-text">再来一局</text>
+  </button>
+  <button class="btn-reset secondary-btn" bindtap="onHome" hover-class="btn-pressed">
+    <text class="secondary-text">返回首页</text>
+  </button>
+</view>

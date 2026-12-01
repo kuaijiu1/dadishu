@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>欢乐打地鼠</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="stage" id="stage">
+
+      <!-- ============ 首页 ============ -->
+      <section class="screen active" id="screen-home">
+        <img class="bg" src="assets/home-bg.jpg" alt="">
+        <div class="title-text">欢乐打地鼠</div>
+        <div class="difficulty-row">
+          <button class="diff-card" data-key="easy"><span class="card-label">简单</span></button>
+          <button class="diff-card selected" data-key="normal"><span class="card-label">普通</span></button>
+          <button class="diff-card" data-key="hard"><span class="card-label">困难</span></button>
+        </div>
+        <button class="start-btn" id="btn-start">开始游戏</button>
+        <button class="sound-btn" id="btn-sound" title="声音设置">♪</button>
+
+        <!-- 声音设置 -->
+        <div class="overlay" id="sound-overlay" hidden>
+          <div class="overlay-card sound-card">
+            <div class="overlay-title">声音</div>
+            <div class="sound-row">
+              <span class="sound-k">背景音乐</span>
+              <button class="sound-switch on" id="btn-mute" aria-label="背景音乐开关"><span class="switch-knob"></span></button>
+            </div>
+            <div class="sound-row">
+              <span class="sound-k">击中音效</span>
+              <button class="sound-switch on" id="btn-sfx" aria-label="击中音效开关"><span class="switch-knob"></span></button>
+            </div>
+            <div class="sound-row">
+              <span class="sound-k">音量</span>
+              <input type="range" class="sound-range" id="bgm-volume" min="0" max="100" step="5" value="60">
+            </div>
+            <div class="sound-actions">
+              <button id="btn-play">暂停播放</button>
+              <button class="primary" id="btn-sound-close">完成</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 游戏页 ============ -->
+      <section class="screen" id="screen-game">
+        <img class="bg" src="assets/game-bg.jpg" alt="">
+        <div class="hud-main">
+          <div class="hud-item"><span class="hud-icon"></span><span class="hud-value" id="hud-score">0</span></div>
+          <div class="hud-item"><span class="hud-icon"></span><span class="hud-value" id="hud-time">45s</span></div>
+          <div class="hud-item"><span class="hud-icon"></span><span class="hud-value" id="hud-lives">3</span></div>
+        </div>
+        <div class="hud-sub">
+          <div class="hud-sub-item"><span class="hud-icon"></span><span class="hud-value" id="hud-combo">连击 0</span></div>
+          <div class="hud-sub-item"><span class="hud-icon"></span><span class="level-text" id="hud-level">关卡 1</span><div class="level-bar"><div class="level-fill" id="level-fill"></div></div></div>
+        </div>
+        <div class="holes" id="holes"></div>
+        <div class="toolbar">
+          <button class="tool-btn" id="btn-hammer" title="规则提示"></button>
+          <button class="tool-btn" id="btn-lightning" title="闪电清场"></button>
+          <button class="tool-btn" id="btn-pause" title="暂停"></button>
+        </div>
+        <button class="back-btn" id="btn-back">‹ 返回</button>
+        <div class="overlay" id="pause-overlay" hidden>
+          <div class="overlay-card"><div class="overlay-title">游戏暂停</div><div class="overlay-sub">点击任意处继续</div></div>
+        </div>
+        <div class="overlay countdown-overlay" id="countdown-overlay" hidden>
+          <div class="countdown-num" id="countdown-num">3</div>
+        </div>
+      </section>
+
+      <!-- ============ 结算页 ============ -->
+      <section class="screen" id="screen-result">
+        <img class="bg" src="assets/result-bg.jpg" alt="">
+        <div class="title-text">游戏结束</div>
+        <div class="score-panel">
+          <div class="score-label">本局得分</div>
+          <div class="score-number" id="res-score">0</div>
+          <div class="new-record" id="res-record" hidden>新纪录!</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card stat-best"><div class="stat-info"><div class="stat-label">最高分</div><div class="stat-value" id="res-best">0</div></div></div>
+          <div class="stat-card stat-combo"><div class="stat-info"><div class="stat-label">最高连击</div><div class="stat-value" id="res-combo">0</div></div></div>
+        </div>
+        <div class="extra-info" id="res-extra"></div>
+        <button class="primary-btn" id="btn-replay">再来一局</button>
+        <button class="secondary-btn" id="btn-home">返回首页</button>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="js/game-core.js"></script>
+  <script src="js/bgm.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

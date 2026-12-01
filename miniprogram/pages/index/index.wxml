@@ -1,0 +1,105 @@
+<view class="page-root">
+  <image class="bg-image" src="/assets/home-bg.jpg" mode="aspectFill"></image>
+  <view class="safe-top"></view>
+
+  <!-- 标题：落在木牌奶白牌面内（牌面 y 12.0%~19.5%） -->
+  <view class="title-wrap">
+    <text class="title-text">欢乐打地鼠</text>
+  </view>
+
+  <!-- 难度选择：热区贴合图片上的绿 / 黄 / 红三张卡片 -->
+  <view class="diff-card c1 {{selected=='easy'?'selected':''}}"
+          data-key="easy" bindtap="onSelectDifficulty"
+          hover-class="card-press" hover-stay-time="90">
+    <view class="card-label">简单</view>
+  </view>
+
+  <view class="diff-card c2 {{selected=='normal'?'selected':''}}"
+          data-key="normal" bindtap="onSelectDifficulty"
+          hover-class="card-press" hover-stay-time="90">
+    <view class="card-label">普通</view>
+  </view>
+
+  <view class="diff-card c3 {{selected=='hard'?'selected':''}}"
+          data-key="hard" bindtap="onSelectDifficulty"
+          hover-class="card-press" hover-stay-time="90">
+    <view class="card-label">困难</view>
+  </view>
+
+  <!-- 开始按钮：文字压在图片绿色按钮的奶白牌面上 -->
+  <button class="btn-reset start-btn" bindtap="onStart" hover-class="btn-pressed">
+    <text class="start-text">开始游戏</text>
+  </button>
+
+  <!-- 声音入口：热区覆盖右下角齿轮，静音或暂停时齿轮上出现静音标记 -->
+  <view class="sound-hit" bindtap="onOpenSound">
+    <view class="mute-mark" wx:if="{{!bgmOn || bgmPaused}}">
+      <view class="mute-slash"></view>
+    </view>
+  </view>
+
+  <!-- 声音设置：木牌面板，沿用难度说明浮层的骨架 -->
+  <view class="sound-panel" wx:if="{{showSound}}" bindtap="onCloseSound">
+    <view class="panel-wood" catchtap="noop">
+      <view class="panel-title">声音</view>
+      <view class="panel-plate">
+        <view class="sound-row">
+          <text class="sound-k">背景音乐</text>
+          <view class="sound-switch {{bgmOn?'on':''}}" bindtap="onToggleMute">
+            <view class="switch-knob"></view>
+          </view>
+        </view>
+        <view class="sound-row">
+          <text class="sound-k">击中音效</text>
+          <view class="sound-switch {{sfxOn?'on':''}}" bindtap="onToggleSfx">
+            <view class="switch-knob"></view>
+          </view>
+        </view>
+
+        <view class="sound-row vol-block">
+          <view class="vol-head">
+            <text class="sound-k">音量</text>
+            <text class="sound-v">{{bgmVolume}}%</text>
+          </view>
+          <view class="vol-row">
+            <view class="vol-step" bindtap="onVolumeDown" hover-class="vol-step-press">−</view>
+            <view class="vol-track" id="vol-track" bindtap="onVolumeTap"
+                  bindtouchstart="onVolumeTouch" catchtouchmove="onVolumeTouch" bindtouchend="onVolumeTouchEnd">
+              <view class="vol-fill" style="width:{{bgmVolume}}%"></view>
+              <view class="vol-knob" style="left:{{bgmVolume}}%"></view>
+            </view>
+            <view class="vol-step" bindtap="onVolumeUp" hover-class="vol-step-press">+</view>
+          </view>
+        </view>
+      </view>
+      <view class="sound-actions">
+        <button class="btn-reset btn-solid btn-wood" bindtap="onTogglePlay"
+                hover-class="btn-pressed">{{bgmPaused ? '继续播放' : '暂停播放'}}</button>
+        <button class="btn-reset btn-solid btn-green" bindtap="onCloseSound"
+                hover-class="btn-pressed">完成</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 难度说明浮层 -->
+  <view class="diff-tip" wx:if="{{showTip}}" bindtap="onCloseTip">
+    <view class="panel-wood" catchtap="noop">
+      <view class="panel-title">{{tipConfig.name}}模式</view>
+      <view class="panel-plate">
+        <view class="tip-row">
+          <text class="tip-k">时长</text>
+          <text class="tip-v">{{tipConfig.duration}} 秒</text>
+        </view>
+        <view class="tip-row">
+          <text class="tip-k">生命</text>
+          <text class="tip-v">{{tipConfig.lives}} 颗</text>
+        </view>
+        <view class="tip-note" wx:if="{{tipConfig.bombRate>0}}">当心炸弹捣蛋鬼，打中要扣分！</view>
+        <view class="tip-note" wx:else>没有炸弹，放心敲！</view>
+      </view>
+      <view class="tip-actions">
+        <button class="btn-reset btn-solid btn-green" bindtap="onCloseTip" hover-class="btn-pressed">开始吧</button>
+      </view>
+    </view>
+  </view>
+</view>

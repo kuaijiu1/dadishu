@@ -1,0 +1,233 @@
+/* ============================================================
+   欢乐打地鼠 · 全局设计规范（小程序端）
+   ------------------------------------------------------------
+   色板（取自参考图，禁止使用参考图之外的荧光/纯色）：
+     深棕文字  #5B3517 / #4E2E12
+     木色      #E2B57E → #C68F55 → #9A6534（暗线 #6E4420）
+     奶油      #FFF8E8 → #F7E6C6 → #EBD3AA
+     草绿      #A8D84F → #74B22C → #4E7D1B
+     金黄      #FFE07A → #F5B41E → #C1810A
+     浆果红    #E2553F
+   字号阶梯（vw，基于 750rpx 舞台）：
+     标题 7.4 / 大标题 9.2 / 副标题 4.6 / 正文 3.6 / 说明 3.0 / 微标 2.4
+   ============================================================ */
+
+page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* 竖屏上下留白用天空→草地的垂直渐变衔接，避免出现黑边 */
+  background: linear-gradient(180deg,
+    #BFE1F4 0%,
+    #A8D6EF 7%,
+    #79B84A 13%,
+    #4E8A2E 87%,
+    #407328 93%,
+    #2F5A1C 100%);
+}
+
+.page-root {
+  position: absolute;
+  width: 100vw;
+  height: 177.78vw;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  overflow: hidden;
+  background: transparent;
+}
+
+.bg-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.safe-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: env(safe-area-inset-top);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ---------- 按钮基础：清掉小程序 button 默认外框 ---------- */
+.btn-reset {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  border-radius: 0;
+}
+
+.btn-reset::after {
+  border: none;
+}
+
+/* ---------- 木牌面板（弹窗 / 说明 / 暂停共用） ---------- */
+.panel-wood {
+  position: relative;
+  box-sizing: border-box;
+  padding: 5.4vw 5vw 5.8vw;
+  border-radius: 4.2vw;
+  background-color: #D2A067;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(110, 68, 32, .13) 0, rgba(110, 68, 32, .13) .35vw,
+      rgba(255, 255, 255, 0) .35vw, rgba(255, 255, 255, 0) 3.4vw),
+    repeating-linear-gradient(176deg,
+      rgba(120, 74, 32, 0) 0, rgba(120, 74, 32, 0) 5.2vw,
+      rgba(120, 74, 32, .07) 5.2vw, rgba(120, 74, 32, .07) 5.6vw),
+    linear-gradient(180deg, #E7BE8A 0%, #D3A169 46%, #B98649 100%);
+  box-shadow:
+    inset 0 1.1vw 0 rgba(255, 244, 220, .5),
+    inset 0 -1vw 0 rgba(110, 68, 32, .28),
+    0 0 0 .7vw #6E4420,
+    0 2.4vw 4.4vw rgba(30, 18, 6, .38);
+}
+
+/* 面板内奶白牌面 */
+.panel-plate {
+  position: relative;
+  z-index: 2;
+  border-radius: 2.8vw;
+  padding: 4.4vw 4vw;
+  background: radial-gradient(120% 100% at 50% 0%, #FFFBF0 0%, #F8E9CB 58%, #EFD9B2 100%);
+  box-shadow:
+    inset 0 0 0 .4vw rgba(198, 143, 85, .45),
+    inset 0 .8vw 1.6vw rgba(198, 143, 85, .16),
+    0 .6vw 0 rgba(255, 255, 255, .35);
+  text-align: center;
+}
+
+/* 四角铆钉 */
+.panel-wood::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: 2.2vw;
+  right: 2.2vw;
+  top: 2.2vw;
+  height: 1.5vw;
+  background-image:
+    radial-gradient(circle at 0 50%, #8B5A2B 0, #6E4420 62%, rgba(110, 68, 32, 0) 66%),
+    radial-gradient(circle at 100% 50%, #8B5A2B 0, #6E4420 62%, rgba(110, 68, 32, 0) 66%);
+  background-repeat: no-repeat;
+  background-size: 1.5vw 1.5vw, 1.5vw 1.5vw;
+  background-position: left center, right center;
+  pointer-events: none;
+}
+
+.panel-title {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 6.4vw;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #5B3517;
+  text-shadow: 0 .4vw 0 rgba(255, 248, 230, .9), 0 -.2vw 0 rgba(90, 50, 16, .3);
+  margin-bottom: 3.4vw;
+}
+
+/* ---------- 实心按钮：木牌上的绿色主按钮 ---------- */
+.btn-solid {
+  position: relative;
+  /* 不要写 width: 100%：小程序里 button 的百分比宽度会解析成内容宽并整体左偏，
+     需要撑满时由外层容器给 left:0 / right:0 + width:auto（见 .pause-actions / .sound-actions） */
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 11.6vw;
+  border-radius: 5.8vw;
+  font-size: 4.6vw;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #A6DC55 0%, #7FC02E 52%, #63A11C 100%);
+  color: #FFFDF2;
+  text-shadow: 0 .35vw 0 rgba(56, 92, 14, .6);
+  box-shadow:
+    inset 0 .9vw 0 rgba(255, 255, 255, .5),
+    inset 0 -1vw 0 rgba(56, 92, 14, .35),
+    0 0 0 .6vw #4E7D1B,
+    0 1.4vw 0 #3F6B14,
+    0 2vw 2.6vw rgba(24, 44, 8, .3);
+}
+
+/* 次按钮：奶油木牌质感，用于「退出游戏」这类非主操作 */
+.btn-wood {
+  background: linear-gradient(180deg, #FFF7E4 0%, #F4DFBD 48%, #E3C596 100%);
+  color: #6B4322;
+  text-shadow: 0 .32vw 0 rgba(255, 255, 255, .85);
+  box-shadow:
+    inset 0 .9vw 0 rgba(255, 255, 255, .65),
+    inset 0 -1vw 0 rgba(150, 102, 52, .28),
+    0 0 0 .6vw #8B5A2B,
+    0 1.4vw 0 #74491F,
+    0 2vw 2.6vw rgba(24, 16, 6, .28);
+}
+
+.btn-pressed {
+  transform: translateY(.9vw) scale(.985);
+  box-shadow:
+    inset 0 .9vw 0 rgba(255, 255, 255, .35),
+    inset 0 -1vw 0 rgba(56, 92, 14, .35),
+    0 0 0 .6vw #4E7D1B,
+    0 .4vw 0 #3F6B14,
+    0 .8vw 1.2vw rgba(24, 44, 8, .28);
+}
+
+/* ---------- 印在素材留白上的文字（不画底，只做“压印”质感） ---------- */
+/* ---------- 小木签（副信息） ---------- */
+.tag-wood {
+  display: inline-block;
+  padding: .9vw 3.2vw .7vw;
+  border-radius: 3vw;
+  font-size: 2.9vw;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #5B3517;
+  background: linear-gradient(180deg, #F0D3A6 0%, #DDB47C 100%);
+  box-shadow:
+    inset 0 .5vw 0 rgba(255, 248, 232, .7),
+    0 0 0 .35vw rgba(110, 68, 32, .8),
+    0 .6vw 1.2vw rgba(40, 24, 8, .25);
+}
+
+/* ---------- 纯 CSS 图标 ---------- */
+/* 返回箭头 */
+.ico-back {
+  width: 2.2vw;
+  height: 2.2vw;
+  border-left: .62vw solid #5B3517;
+  border-bottom: .62vw solid #5B3517;
+  transform: rotate(45deg);
+  margin-left: .6vw;
+}
+
+
+.ico-slash {
+  position: absolute;
+  left: -0.2vw;
+  top: 50%;
+  width: 3.2vw;
+  height: .5vw;
+  margin-top: -.25vw;
+  background: #E2553F;
+  border-radius: .3vw;
+  transform: rotate(-38deg);
+  box-shadow: 0 .25vw 0 rgba(255, 255, 255, .55);
+}

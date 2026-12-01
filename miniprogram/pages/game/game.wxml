@@ -1,0 +1,192 @@
+<!-- 地鼠造型：正常 / 金色 / 炸弹三种配色共用一套骨架，风格对齐封面地鼠
+     注意：这里刻意不使用 WXML 的 template 模板，模板在部分渲染环境下会被丢弃，
+     导致地鼠不可见、游戏无法进行，因此把结构直接内联到「冒头」与「消失」两处。 -->
+<view class="page-root {{paused || countdown ? 'is-idle' : 'is-playing'}}">
+  <image class="bg-image" src="/assets/game-bg.jpg" mode="aspectFill"></image>
+  <view class="safe-top"></view>
+
+  <!-- 顶部状态：文字精确落在素材的三块奶白牌面内 -->
+  <view class="hud-cell hud-score">
+    <text class="hud-value">{{score}}</text>
+  </view>
+  <view class="hud-cell hud-time {{timeLeft<=10?'danger':''}}">
+    <text class="hud-value">{{timeLeft}}<text class="hud-unit">s</text></text>
+  </view>
+  <view class="hud-cell hud-lives">
+    <text class="hud-value">{{lives}}</text>
+  </view>
+
+  <!-- 副栏：火焰牌内是连击数，绿叶后是关卡进度条 -->
+  <view class="hud-combo">
+    <text class="combo-num">{{combo}}</text>
+    <text class="combo-label">连击</text>
+  </view>
+  <view class="level-track">
+    <view class="level-fill" style="width:{{levelProgress}}%"></view>
+  </view>
+  <view class="level-chip-wrap">
+    <view class="level-chip">第 {{level}} 关</view>
+  </view>
+
+  <!-- 九宫格洞口热区 -->
+  <view class="hole" wx:for="{{holes}}" wx:key="left"
+        style="left:{{item.left}}%;top:{{item.top}}%"
+        data-index="{{index}}" bindtap="onWhack">
+    <!-- 裁剪层：底边齐洞口前沿，地鼠从裁切线下方向上钻出。
+         造型骨架：耳 → 头 → 五官 → 配件 → 前爪，三种类型只切换配色与配件。 -->
+    <view class="mole-clip">
+
+      <!-- 冒头的地鼠 -->
+      <view wx:if="{{moles[index]}}" class="mole">
+      <view class="mole-figure mole-{{moles[index].type}}">
+        <!-- 头顶配件画在头之上：绿贝雷帽 / 黑头巾 -->
+        <view wx:if="{{moles[index].type=='normal'}}" class="mole-cap"><view class="cap-stem"></view></view>
+        <view wx:if="{{moles[index].type=='bomb'}}" class="mole-bandana"><view class="band-knot"></view></view>
+
+        <view class="mole-ear left"></view>
+        <view class="mole-ear right"></view>
+
+        <view class="mole-body">
+          <view class="mole-tuft"></view>
+          <view class="mole-brow left"></view>
+          <view class="mole-brow right"></view>
+          <view class="mole-muzzle"></view>
+          <view class="mole-blush left"></view>
+          <view class="mole-blush right"></view>
+          <view wx:if="{{moles[index].type=='gold'}}" class="mole-mask"></view>
+          <view class="mole-eye left"></view>
+          <view class="mole-eye right"></view>
+          <view class="mole-nose"></view>
+          <view class="mole-mouth">
+            <view class="mole-teeth"></view>
+            <view class="mole-tongue"></view>
+          </view>
+          <view class="mole-whisker left"></view>
+          <view class="mole-whisker right"></view>
+          <view class="mole-shade"></view>
+        </view>
+
+        <!-- 木槌（普通）→ 由右下前爪握住 -->
+        <view wx:if="{{moles[index].type=='normal'}}" class="mole-hammer">
+          <view class="hm-head"></view>
+          <view class="hm-handle"></view>
+        </view>
+
+        <!-- 头顶炸弹（炸弹地鼠） -->
+        <view wx:if="{{moles[index].type=='bomb'}}" class="mole-shell">
+          <view class="shell-fuse"><view class="fuse-spark"></view></view>
+          <view class="shell-smoke"></view>
+        </view>
+
+        <!-- 前爪搭在洞口前沿 -->
+        <view class="mole-paw left"></view>
+        <view class="mole-paw right"></view>
+
+        <view wx:if="{{moles[index].type=='gold'}}" class="mole-star">★</view>
+      </view>
+      </view>
+
+      <!-- 命中 / 缩回 / 炸弹 的消失动画 -->
+      <view wx:if="{{leaving[index]}}" class="mole-exit exit-{{leaving[index].reason}}">
+      <view class="mole-figure mole-{{leaving[index].type}}">
+        <!-- 头顶配件画在头之上：绿贝雷帽 / 黑头巾 -->
+        <view wx:if="{{leaving[index].type=='normal'}}" class="mole-cap"><view class="cap-stem"></view></view>
+        <view wx:if="{{leaving[index].type=='bomb'}}" class="mole-bandana"><view class="band-knot"></view></view>
+
+        <view class="mole-ear left"></view>
+        <view class="mole-ear right"></view>
+
+        <view class="mole-body">
+          <view class="mole-tuft"></view>
+          <view class="mole-brow left"></view>
+          <view class="mole-brow right"></view>
+          <view class="mole-muzzle"></view>
+          <view class="mole-blush left"></view>
+          <view class="mole-blush right"></view>
+          <view wx:if="{{leaving[index].type=='gold'}}" class="mole-mask"></view>
+          <view class="mole-eye left"></view>
+          <view class="mole-eye right"></view>
+          <view class="mole-nose"></view>
+          <view class="mole-mouth">
+            <view class="mole-teeth"></view>
+            <view class="mole-tongue"></view>
+          </view>
+          <view class="mole-whisker left"></view>
+          <view class="mole-whisker right"></view>
+          <view class="mole-shade"></view>
+        </view>
+
+        <!-- 木槌（普通）→ 由右下前爪握住 -->
+        <view wx:if="{{leaving[index].type=='normal'}}" class="mole-hammer">
+          <view class="hm-head"></view>
+          <view class="hm-handle"></view>
+        </view>
+
+        <!-- 头顶炸弹（炸弹地鼠） -->
+        <view wx:if="{{leaving[index].type=='bomb'}}" class="mole-shell">
+          <view class="shell-fuse"><view class="fuse-spark"></view></view>
+          <view class="shell-smoke"></view>
+        </view>
+
+        <!-- 前爪搭在洞口前沿 -->
+        <view class="mole-paw left"></view>
+        <view class="mole-paw right"></view>
+
+        <view wx:if="{{leaving[index].type=='gold'}}" class="mole-star">★</view>
+      </view>
+      </view>
+    </view>
+
+    <!-- 命中飘分 -->
+    <view wx:if="{{floatScores[index]}}" class="float-score {{floatScores[index].negative?'neg':''}}">
+      {{floatScores[index].text}}
+    </view>
+  </view>
+
+  <!-- 敲击特效：按洞口坐标播放一次挥锤，pointer-events 关闭，不拦截任何点击 -->
+  <view class="hammer-fx" wx:for="{{hammerFx}}" wx:key="id"
+        style="left:{{item.left}}%;top:{{item.top}}%">
+    <view class="fx-mallet">
+      <view class="fx-handle"></view>
+      <view class="fx-head"></view>
+    </view>
+    <view class="fx-burst"></view>
+  </view>
+
+  <!-- 底部道具栏：覆盖在图片道具栏上 -->
+  <view class="toolbar">
+    <button class="btn-reset tool-btn" bindtap="onHammerTip" hover-class="none"></button>
+    <button class="btn-reset tool-btn {{lightningReady?'ready':'used'}}"
+            bindtap="onLightning" hover-class="none"></button>
+    <button class="btn-reset tool-btn" bindtap="onPause" hover-class="none"></button>
+  </view>
+
+  <!-- 暂停遮罩：点空白处继续，面板内不穿透 -->
+  <view wx:if="{{paused}}" class="overlay" bindtap="onPause">
+    <view class="panel-wood pause-panel" catchtap="noop">
+      <view class="panel-title">游戏暂停</view>
+      <view class="panel-plate">
+        <view class="pause-line">已获得 <text class="pause-num">{{score}}</text> 分</view>
+        <view class="pause-hint">点击空白处也可继续</view>
+      </view>
+      <view class="pause-actions">
+        <button class="btn-reset btn-solid btn-green" catchtap="onPause" hover-class="btn-pressed">继续游戏</button>
+        <button class="btn-reset btn-solid btn-wood" catchtap="onQuit" hover-class="btn-pressed">退出游戏</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 倒计时开场 -->
+  <view wx:if="{{countdown>0}}" class="overlay countdown-overlay">
+    <view class="countdown-ring">
+      <text class="countdown-num">{{countdown}}</text>
+    </view>
+  </view>
+
+  <!-- 返回：木牌小按钮 -->
+  <view class="back-btn" bindtap="onBack">
+    <view class="back-disc">
+      <view class="ico-back"></view>
+    </view>
+  </view>
+</view>
