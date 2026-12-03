@@ -2,7 +2,13 @@
 
 一个竖屏 9:16 的 Q 版卡通打地鼠小游戏，同一套玩法逻辑同时提供**微信小程序**与**浏览器**两个版本。
 
-纯原生实现，没有框架、没有构建步骤：用微信开发者工具打开 `miniprogram/`，或者用浏览器打开 `web/index.html` 就能跑。
+纯原生实现，没有框架、没有构建步骤。
+
+**在线试玩**：<https://kuaijiu1.github.io/dadishu/> （浏览器版，点开即玩）
+
+本地运行：用微信开发者工具打开 `miniprogram/`，或用浏览器打开 `web/index.html`。
+
+> 版本存档：见 [Releases](https://github.com/kuaijiu1/dadishu/releases)，每个 tag 对应一版可下载的完整快照。
 
 ![首页](screenshots/01-首页.jpg)
 
